@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <div id="app">Test</div>
+
+
+    <script>
+        const app = document.getElementById('app');
+        const pocketStuff = ['Hat', 'Pencil', 'Dinosaur', 'Showercap', 'Piece of Tape']
+    
+    view();
+    function view(){
+        let html = ``;
+        html += `<button onclick="seeWhatsInPocket()">
+            Se contents of Pocket!
+            </button>
+            
+        `;
+        app.innerHTML = html;
+
+    }
+
+    async function seeWhatsInPocket(){
+        let html = `<button onclick="seeWhatsInPocket()">Se contents of Pocket!</button><ul>`;
+        for(let i = 0; i < pocketStuff.length; i++ ){
+            html += `<li>på runde ${i} i loopen så ser jeg: ${pocketStuff[i]}</li>`;
+            await new Promise(resolve => setTimeout(resolve, 250));
+        }
+        html += `</ul>`;
+        app.innerHTML = html;
+    }
+    
+   view(); 
+    </script>
+
+</body>
+</html>
